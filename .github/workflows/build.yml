@@ -2,7 +2,7 @@ name: Build distribution
 
 on:
   push:
-    tags: ["v*"]          # v0.1.0 triggers; threatintelprocessor/v* does not
+    tags: ["v*"]          # v0.1.1 triggers; threatintelprocessor/v* does not
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,6 @@ jobs:
             ${{ github.workspace }}/artifacts/*.rpm
             ${{ github.workspace }}/artifacts/*.tar.gz
             ${{ github.workspace }}/artifacts/*.sbom.json
-            ${{ github.workspace }}/artifacts/*_checksums.txt
           retention-days: 5
 
   release:
@@ -47,6 +46,12 @@ jobs:
           path: all-artifacts
           pattern: distribution-artifacts-*
           merge-multiple: true
+
+      - name: Combine checksums
+        run: |
+          cd all-artifacts
+          sha256sum *.deb *.rpm *.tar.gz > otelcol-security_checksums.txt
+          cat otelcol-security_checksums.txt
 
       - name: Create Release
         uses: softprops/action-gh-release@v2

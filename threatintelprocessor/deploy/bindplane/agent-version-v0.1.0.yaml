@@ -1,0 +1,23 @@
+apiVersion: bindplane.observiq.com/v1
+kind: AgentVersion
+metadata:
+  name: otelcol-security-v0.1.0
+spec:
+  type: otelcol-security
+  version: v0.1.0
+  releaseNotesURL: https://github.com/taylor-williams-dynatrace/otelcol-security/releases/tag/v0.1.0
+  draft: false
+  prerelease: false
+  installer:
+    linux/amd64:
+      url: https://raw.githubusercontent.com/observIQ/bindplane-otel-collector/main/scripts/generic-install/install_unix.sh
+    linux/arm64:
+      url: https://raw.githubusercontent.com/observIQ/bindplane-otel-collector/main/scripts/generic-install/install_unix.sh
+  download:
+    linux/amd64:
+      url: https://github.com/taylor-williams-dynatrace/otelcol-security/releases/download/v0.1.0/otelcol-security_v0.1.0_linux_amd64.tar.gz
+      hash: 85debe30ffeb1b53451b12fb009f99fb170e1ef735d9add10b0af061e48a4105
+    linux/arm64:
+      url: https://github.com/taylor-williams-dynatrace/otelcol-security/releases/download/v0.1.0/otelcol-security_v0.1.0_linux_arm64.tar.gz
+      hash: 23caa16b0785afa398c4b3a8cca06704f94d29c89ff83b24ef5068c254b34612
+  releaseDate: "2026-12-10T19:52:03Z"

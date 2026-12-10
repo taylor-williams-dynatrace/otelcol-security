@@ -19,7 +19,7 @@ spec:
         threatintel:
           # Key file on the VM: 0600, owned by the collector's service user.
           abusech_auth_key: ${file:/etc/otelcol-security/abusech.key}
-          initial_load_timeout: 60s
+          initial_load_timeout: 20s
           min_confidence: 50
           providers:
             threatfox:
