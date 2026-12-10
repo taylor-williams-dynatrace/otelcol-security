@@ -1,0 +1,93 @@
+# Example: endpoint file logs -> threat intel tagging -> Splunk, with
+# matches also routed to a dedicated security index.
+receivers:
+  filelog/endpoint:
+    include: [/var/log/endpoint/*.json]
+    start_at: end
+    operators:
+      - type: json_parser
+        parse_to: attributes
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+
+  threatintel:
+    abusech_auth_key: ${env:ABUSECH_AUTH_KEY}
+    initial_load_timeout: 60s   # don't process with an empty store at boot
+    min_confidence: 50
+    match_subdomains: true
+    derive_from_urls: true
+    providers:
+      threatfox:
+        enabled: true
+        refresh_interval: 15m
+        retention: 720h         # keep ThreatFox IOCs 30 days by first_seen
+      urlhaus:
+        enabled: true
+        online_only: false
+      malwarebazaar:
+        enabled: true
+        # "recent" covers only the last 48h of samples. For hash matching on
+        # endpoints, point this at the hourly full dump URL shown on your
+        # logged-in MalwareBazaar export page and raise the interval to 1h.
+        # url: https://mb-api.abuse.ch/v2/files/exports/{auth_key}/<full dump>.zip
+        # refresh_interval: 1h
+      files:
+        - name: internal
+          path: /etc/otelcol/intel/internal.txt
+          refresh_interval: 1m
+          confidence: 100
+    # Field paths: flat keys, nested paths, or attributes./body. prefixes.
+    # Leaving this out uses the built-in OTel/ECS/Sysmon defaults.
+    # fields:
+    #   hashes: [file.hash.sha256, Hashes]
+    #   ips: [destination.ip, DestinationIp]
+    #   domains: [dns.question.name, QueryName]
+    #   urls: [url.full]
+    #   scan_body: false
+    allowlist:
+      cidrs: ["203.0.113.0/24"]      # your egress / office ranges
+      domains: ["yourcompany.example"]
+      hashes: []
+    http:
+      timeout: 60s
+      max_download_bytes: 268435456
+
+  batch: {}
+
+connectors:
+  # Verify routing connector syntax against your contrib version.
+  routing/threats:
+    default_pipelines: [logs/splunk]
+    table:
+      - context: log
+        condition: attributes["threat.detected"] == true
+        pipelines: [logs/splunk, logs/security]
+
+exporters:
+  splunk_hec/main:
+    token: ${env:SPLUNK_HEC_TOKEN}
+    endpoint: https://splunk.example:8088/services/collector
+    index: endpoint
+  splunk_hec/security:
+    token: ${env:SPLUNK_HEC_TOKEN}
+    endpoint: https://splunk.example:8088/services/collector
+    index: security_detections
+
+service:
+  pipelines:
+    logs/in:
+      receivers: [filelog/endpoint]
+      processors: [memory_limiter, threatintel]
+      exporters: [routing/threats]
+    logs/splunk:
+      receivers: [routing/threats]
+      processors: [batch]
+      exporters: [splunk_hec/main]
+    logs/security:
+      receivers: [routing/threats]
+      processors: [batch]
+      exporters: [splunk_hec/security]

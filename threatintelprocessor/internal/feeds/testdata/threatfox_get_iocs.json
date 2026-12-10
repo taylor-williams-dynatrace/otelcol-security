@@ -1,0 +1,98 @@
+{
+  "query_status": "ok",
+  "data": [
+    {
+      "id": "12",
+      "ioc": "45.9.20.10:443",
+      "threat_type": "botnet_cc",
+      "ioc_type": "ip:port",
+      "malware": "win.cobalt_strike",
+      "malware_printable": "Cobalt Strike",
+      "malware_alias": "Agentemis,BEACON,CobaltStrike",
+      "confidence_level": 75,
+      "first_seen": "2026-12-06 09:10:23 UTC",
+      "last_seen": null,
+      "reference": null,
+      "reporter": "abuse_ch",
+      "tags": null
+    },
+    {
+      "id": "41",
+      "ioc": "evil-c2.example",
+      "threat_type": "botnet_cc",
+      "ioc_type": "domain",
+      "malware": "win.dridex",
+      "malware_printable": "Dridex",
+      "confidence_level": 50,
+      "first_seen": "2026-12-08 13:36:27 UTC",
+      "last_seen": null,
+      "reference": "https://example.org/report",
+      "tags": ["exe", "test"]
+    },
+    {
+      "id": "4726",
+      "ioc": "http://harold.jetos.example:3606/is-ready",
+      "threat_type": "botnet_cc",
+      "ioc_type": "url",
+      "malware": "win.houdini",
+      "malware_printable": "Houdini",
+      "confidence_level": 100,
+      "first_seen": "2026-12-07 14:50:33 UTC",
+      "last_seen": null,
+      "reference": null,
+      "tags": ["WSHRAT"]
+    },
+    {
+      "id": "5001",
+      "ioc": "b325c92fa540edeb89b95dbfd4400c1cb33599c66859a87aead820e568a2ebe7",
+      "threat_type": "payload",
+      "ioc_type": "sha256_hash",
+      "malware": "win.agent_tesla",
+      "malware_printable": "Agent Tesla",
+      "confidence_level": 100,
+      "first_seen": "2026-12-08 10:00:00 UTC",
+      "last_seen": null,
+      "reference": null,
+      "tags": null
+    },
+    {
+      "id": "5002",
+      "ioc": "5B7E82E051ADE4B14D163EEA2A17BF8B",
+      "threat_type": "payload",
+      "ioc_type": "md5_hash",
+      "malware": "win.agent_tesla",
+      "malware_printable": "Agent Tesla",
+      "confidence_level": 100,
+      "first_seen": "2026-12-08 10:00:00 UTC",
+      "last_seen": null,
+      "reference": null,
+      "tags": null
+    },
+    {
+      "id": "6000",
+      "ioc": "bad@sender.example",
+      "threat_type": "payload_delivery",
+      "ioc_type": "envelope_from",
+      "malware": "unknown",
+      "malware_printable": "Unknown malware",
+      "confidence_level": 50,
+      "first_seen": "2026-12-08 10:00:00 UTC",
+      "last_seen": null,
+      "reference": null,
+      "tags": null
+    },
+    {
+      "id": "7",
+      "ioc": "old-c2.example",
+      "threat_type": "botnet_cc",
+      "ioc_type": "domain",
+      "malware": "win.emotet",
+      "malware_printable": "Emotet",
+      "confidence_level": 50,
+      "first_seen": "2026-01-01 00:00:00 UTC",
+      "last_seen": null,
+      "reference": null,
+      "tags": null
+    }
+  ]
+}

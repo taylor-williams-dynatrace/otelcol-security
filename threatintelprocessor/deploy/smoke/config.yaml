@@ -1,0 +1,44 @@
+# Smoke test: tail sample endpoint logs, tag matches, print to stdout.
+# Stage 1 uses only the local IOC file (deterministic, no network).
+# Stage 2: uncomment the abuse.ch providers and put your key in the key file.
+receivers:
+  file_log:
+    include: [/tmp/threatintel-smoke/*.jsonl]
+    start_at: beginning
+    operators:
+      - type: json_parser
+        parse_to: attributes
+
+processors:
+  threatintel:
+    initial_load_timeout: 60s
+    http:
+      timeout: 300s
+    abusech_auth_key: ${file:/etc/otelcol/abusech.key}
+    providers:
+      files:
+        - name: smoke
+          path: ${env:SMOKE_DIR}/iocs.txt
+          refresh_interval: 30s
+          confidence: 80
+      threatfox:
+        enabled: true
+      urlhaus:
+        enabled: true
+        refresh_interval: 30m
+      malwarebazaar:
+        enabled: true
+
+exporters:
+  debug:
+    verbosity: detailed
+
+service:
+  telemetry:
+    logs:
+      level: info
+  pipelines:
+    logs:
+      receivers: [file_log]
+      processors: [threatintel]
+      exporters: [debug]

@@ -1,0 +1,12 @@
+################################################################
+# abuse.ch URLhaus Database Dump (CSV - recent URLs only)      #
+# Last updated: 2026-12-09 11:55:04 (UTC)                      #
+#                                                              #
+# Terms Of Use: https://urlhaus.abuse.ch/api/                  #
+# For questions please contact urlhaus [at] abuse.ch           #
+################################################################
+#
+# id,dateadded,url,url_status,last_online,threat,tags,urlhaus_link,reporter
+"3400001","2026-12-09 11:50:07","http://bad.example.net/payload.exe","online","2026-12-09 11:50:07","malware_download","32-bit,exe","https://urlhaus.abuse.ch/url/3400001/","abuse_ch"
+"3400002","2026-12-09 11:48:01","http://203.0.113.77:41234/Mozi.m","online","2026-12-09 11:48:01","malware_download","elf,Mozi","https://urlhaus.abuse.ch/url/3400002/","geenensp"
+"3400003","2026-12-08 07:12:45","https://compromised-site.example/wp-content/x.zip","offline","","malware_download","None","https://urlhaus.abuse.ch/url/3400003/","anonymous"

@@ -1,0 +1,7 @@
+_build/
+_build-local/
+deploy/smoke/manifest.yaml
+deploy/bindplane/manifest.local.yaml
+*.log
+*.key
+.env

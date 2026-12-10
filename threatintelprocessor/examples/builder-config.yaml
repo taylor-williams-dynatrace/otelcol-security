@@ -1,0 +1,25 @@
+# OpenTelemetry Collector Builder (ocb) manifest snippet.
+# Merge the processors/replaces entries into your distribution's manifest.
+dist:
+  name: otelcol-security
+  description: Custom collector with inline threat intel matching
+  output_path: ./_build
+
+receivers:
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.167.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver v0.167.0
+
+processors:
+  - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.167.0
+  - gomod: go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.167.0
+  - gomod: github.com/taylor-williams-dynatrace/otelcol-security/threatintelprocessor v0.1.0
+
+connectors:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/routingconnector v0.167.0
+
+exporters:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/splunkhecexporter v0.167.0
+
+# While developing, build against the local checkout.
+replaces:
+  - github.com/taylor-williams-dynatrace/otelcol-security/threatintelprocessor => ../threatintelprocessor

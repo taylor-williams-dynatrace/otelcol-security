@@ -1,0 +1,20 @@
+# Minimal OCB manifest for a standalone smoke test on the VM.
+# run.sh fills in __OTEL_VERSION__ and __MODULE_DIR__.
+dist:
+  name: otelcol-threatintel-smoke
+  description: Smoke-test collector for the threatintel processor
+  output_path: ./_build
+
+receivers:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver __OTEL_VERSION__
+
+processors:
+  - gomod: github.com/taylor-williams-dynatrace/otelcol-security/threatintelprocessor v0.0.0
+
+exporters:
+  - gomod: go.opentelemetry.io/collector/exporter/debugexporter __OTEL_VERSION__
+
+# No providers block: OCB includes the default env/file/http/https/yaml providers.
+
+replaces:
+  - github.com/taylor-williams-dynatrace/otelcol-security/threatintelprocessor => __MODULE_DIR__

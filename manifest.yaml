@@ -1,0 +1,75 @@
+# OCB manifest for a Bindplane-managed (BYOC) collector that includes the
+# threatintel processor. Based on Bindplane's required-components skeleton:
+# https://docs.bindplane.com/how-to-guides/collector-management/bring-your-own-collector/using-an-opentelemetry-distribution-with-bindplane
+#
+# VERSION ALIGNMENT (builds fail otherwise):
+#   1. Pick the latest DBDOT Contrib release:
+#      https://github.com/dynatrace/dynatrace-bindplane-otel-contrib/releases
+#   2. Read the OpenTelemetry version it is built against from any of its
+#      component go.mod files, and use that for every v0.x/v1.x below.
+#   3. Pin the processor to the same release:
+#      make deps COLLECTOR_VERSION=<that v0.x version>
+# Pinned 2026-12-10: DBDOT Contrib v1.5.0 -> OpenTelemetry v0.166.0 / v1.72.0,
+# Go 1.26.11 (from processor/topologyprocessor/go.mod in v1.5.0).
+dist:
+  module: github.com/taylor-williams-dynatrace/otelcol-security
+  name: otelcol-security            # must equal AgentType metadata.name
+  description: Bindplane-managed collector with inline threat intel matching
+  output_path: ./_build
+  version: 0.1.0                    # bump with every tagged release
+conf_resolver:
+  default_uri_scheme: "env"
+
+connectors:
+  - gomod: go.opentelemetry.io/collector/connector/forwardconnector v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/routingconnector v0.166.0
+
+exporters:
+  - gomod: go.opentelemetry.io/collector/exporter/otlphttpexporter v0.166.0
+  - gomod: go.opentelemetry.io/collector/exporter/otlpexporter v0.166.0
+  - gomod: go.opentelemetry.io/collector/exporter/nopexporter v0.166.0
+  - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/splunkhecexporter v0.166.0
+  - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/exporter/opampexporter v1.5.0
+
+extensions:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/opampextension v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage v0.166.0
+
+processors:
+  # Required by Bindplane
+  - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/processor/snapshotprocessor v1.5.0
+  - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/processor/throughputmeasurementprocessor v1.5.0
+  - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/processor/topologyprocessor v1.5.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricstransformprocessor v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/transformprocessor v0.166.0
+  # Recommended
+  - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.166.0
+  - gomod: go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor v0.166.0
+  # Ours
+  - gomod: github.com/taylor-williams-dynatrace/otelcol-security/threatintelprocessor v0.1.0
+
+receivers:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/hostmetricsreceiver v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver v0.166.0
+  - gomod: go.opentelemetry.io/collector/receiver/nopreceiver v0.166.0
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver v0.166.0
+  - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/receiver/routereceiver v1.5.0
+
+providers:
+  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.72.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.72.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/httpprovider v1.72.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.72.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.72.0
+
+# Monorepo layout: keep the processor in ./threatintelprocessor of the same
+# repo so CI can build it without a published module. The path is relative
+# to output_path's generated go.mod; confirm it against the distro builder's
+# working directory on the first CI run. Alternatively, push the processor
+# to its own repo, tag it, and drop this replace.
+replaces:
+  - github.com/taylor-williams-dynatrace/otelcol-security/threatintelprocessor => ../threatintelprocessor

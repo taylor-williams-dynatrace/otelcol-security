@@ -1,0 +1,5 @@
+{"event.code":"1","host.hostname":"WS-0423","event_data":{"Image":"C:\\Users\\jdoe\\AppData\\Local\\Temp\\invoice.exe","Hashes":"SHA1=a94a8fe5ccb19ba61c4c0873d391e987982fbbd3,MD5=5b7e82e051ade4b14d163eea2a17bf8b,SHA256=b325c92fa540edeb89b95dbfd4400c1cb33599c66859a87aead820e568a2ebe7,IMPHASH=F34D5F2D4577ED6D9CEEC516C1F5A744"}}
+{"event.code":"3","host.hostname":"WS-0423","process.name":"rundll32.exe","destination.ip":"45.9.20.10","destination.port":443}
+{"event.code":"22","host.hostname":"WS-0423","dns.question.name":"update.evil-c2.example"}
+{"host.hostname":"WS-0423","url.full":"http://bad.example.net/payload.exe"}
+{"event.code":"11","host.hostname":"WS-0423","file.path":"C:\\Windows\\notepad.exe","file.hash.sha256":"0000000000000000000000000000000000000000000000000000000000000000","destination.ip":"10.0.0.5"}

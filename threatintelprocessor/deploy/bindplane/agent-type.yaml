@@ -1,0 +1,16 @@
+# Registers the custom distribution as a Collector Type in Bindplane.
+#   bindplane apply -f deploy/bindplane/agent-type.yaml
+#   bindplane sync agent-versions --agent-type otelcol-security
+apiVersion: bindplane.observiq.com/v1
+kind: AgentType
+metadata:
+  name: otelcol-security               # must equal dist.name in manifest.yaml
+  displayName: OTel Security Collector
+  description: BDOT-compatible collector with the threatintel processor (abuse.ch IOC matching).
+spec:
+  repositoryLink: https://github.com/taylor-williams-dynatrace/otelcol-security
+  platformArchSet:
+    - platform: linux
+      arch: amd64
+    - platform: linux
+      arch: arm64

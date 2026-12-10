@@ -1,0 +1,54 @@
+# Bindplane Processor resources using the "custom" processor type, which
+# inserts raw YAML for a component compiled into the collector.
+#   bindplane apply -f deploy/bindplane/processors.yaml
+# Then add "threatintel-endpoint" to the endpoint-log source in your
+# configuration, and "threat-matches-only" to the security destination.
+# Some accounts expect spec.type "custom:1"; match what your exports show.
+apiVersion: bindplane.observiq.com/v1
+kind: Processor
+metadata:
+  name: threatintel-endpoint
+spec:
+  type: custom
+  parameters:
+    - name: telemetry_types
+      value:
+        - Logs                       # logs only; the processor has no traces/metrics support
+    - name: configuration
+      value: |
+        threatintel:
+          # Key file on the VM: 0600, owned by the collector's service user.
+          abusech_auth_key: ${file:/etc/otelcol-security/abusech.key}
+          initial_load_timeout: 60s
+          min_confidence: 50
+          providers:
+            threatfox:
+              enabled: true
+            urlhaus:
+              enabled: true
+            malwarebazaar:
+              enabled: true
+          allowlist:
+            cidrs: []
+            domains: []
+---
+# Keeps only matched records. Attach to a second destination (e.g. a Splunk
+# security index) so detections land there while everything else flows to
+# the normal destination untouched.
+apiVersion: bindplane.observiq.com/v1
+kind: Processor
+metadata:
+  name: threat-matches-only
+spec:
+  type: custom
+  parameters:
+    - name: telemetry_types
+      value:
+        - Logs
+    - name: configuration
+      value: |
+        filter:
+          error_mode: ignore
+          logs:
+            log_record:
+              - 'attributes["threat.detected"] != true'

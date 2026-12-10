@@ -1,0 +1,5 @@
+# Test indicators for the smoke test (not real intel).
+b325c92fa540edeb89b95dbfd4400c1cb33599c66859a87aead820e568a2ebe7 AgentTesla
+45.9.20.10:443 Cobalt Strike
+evil-c2.example Dridex
+http://bad.example.net/payload.exe
