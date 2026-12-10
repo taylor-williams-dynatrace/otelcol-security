@@ -16,7 +16,7 @@ dist:
   name: otelcol-security            # must equal AgentType metadata.name
   description: Bindplane-managed collector with inline threat intel matching
   output_path: ./_build
-  version: 0.1.0                    # bump with every tagged release
+  version: 0.1.1                    # bump with every tagged release
 conf_resolver:
   default_uri_scheme: "env"
 
