@@ -1,0 +1,54 @@
+name: Build distribution
+
+on:
+  push:
+    tags: ["v*"]          # v0.1.0 triggers; threatintelprocessor/v* does not
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: linux, arch: amd64, artifact_name: linux-amd64 }
+          - { os: linux, arch: arm64, artifact_name: linux-arm64 }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and Package
+        uses: observiq/otel-distro-builder@main
+        with:
+          os: ${{ matrix.os }}
+          arch: ${{ matrix.arch }}
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: distribution-artifacts-${{ matrix.artifact_name }}
+          path: |
+            ${{ github.workspace }}/artifacts/*.deb
+            ${{ github.workspace }}/artifacts/*.rpm
+            ${{ github.workspace }}/artifacts/*.tar.gz
+            ${{ github.workspace }}/artifacts/*.sbom.json
+            ${{ github.workspace }}/artifacts/*_checksums.txt
+          retention-days: 5
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-artifacts
+          pattern: distribution-artifacts-*
+          merge-multiple: true
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: all-artifacts/**/*

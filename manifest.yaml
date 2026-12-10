@@ -66,10 +66,3 @@ providers:
   - gomod: go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.72.0
   - gomod: go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.72.0
 
-# Monorepo layout: keep the processor in ./threatintelprocessor of the same
-# repo so CI can build it without a published module. The path is relative
-# to output_path's generated go.mod; confirm it against the distro builder's
-# working directory on the first CI run. Alternatively, push the processor
-# to its own repo, tag it, and drop this replace.
-replaces:
-  - github.com/taylor-williams-dynatrace/otelcol-security/threatintelprocessor => ../threatintelprocessor
