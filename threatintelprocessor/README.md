@@ -117,7 +117,7 @@ register `threatintelprocessor.NewFactory()` in the distribution's processor fac
 abuse.ch data requires a (free) Auth-Key from https://auth.abuse.ch/. The Community API and exports are free under
 abuse.ch's fair-use terms. abuse.ch states that use **"by companies, networks, or individuals with commercial or
 for-profit needs may require a paid subscription"**, which is sold through Spamhaus as the "enhanced abuse.ch
-commercial API". A customer deployment such as an RFP POC should run under a commercial subscription or under
+commercial API". A true deployment should run under a commercial subscription or under
 the customer's own account and terms. Confirm with Legal. See https://abuse.ch/terms-of-use/.
 
 ## Known limitations / next steps
